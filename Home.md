@@ -26,7 +26,7 @@ None.
 
 2. Fixes MODA's Hierarchical clustering which produces dense modules and their corresponding gene IDs but however, does not generate the corresponding gene names.
 
-3. Determines the optimal cutting height for a given module $A$, Uses average density of the module, defined as: $$ A_{Density} =\dfrac{ \sum_{i \in A} \sum_{j \in A, j\neq i} a_{ij}}{n_A(n_a-1)} $$ where $a_{ij}$ is the similarity between gene $i$ and gene $j$, and $n_A$ is the number of genes in $A$.
+3. Determines the optimal cutting height for a given module $A$, Uses average density of the module, defined as: $ A_{Density} =\dfrac{ \sum_{i \in A} \sum_{j \in A, j\neq i} a_{ij}}{n_A(n_a-1)} $ where $a_{ij}$ is the similarity between gene $i$ and gene $j$, and $n_A$ is the number of genes in $A$.
 
 4. Performs:
  - [Hierarchical clustering](https://github.com/bionetslab/grn-benchmark/tree/main/src/moda-wrapper#s-1)
