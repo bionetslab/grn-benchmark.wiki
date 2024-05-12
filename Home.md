@@ -17,4 +17,29 @@ Usage of an established statistical test. Interactions are easily explainable af
 ### Parameters:
 None.
 
+---
+## MODA-Wrapper:
+
+### Methodology:
+
+1. Takes input $X \in \mathbb{R}^{p\times n}$,  where $p$ is the genes and $n$ is the experimental samples, and transforms it to $X \in \mathbb{R}^{n\times p}$ which then get passed to MODA.
+
+2. Fixes MODA's Hierarchical clustering which produces dense modules and their corresponding gene IDs but however, does not generate the corresponding gene names.
+
+3. Determines the optimal cutting height for a given module $A$, Uses average density of the module, defined as: $$ A_{Density} =\dfrac{ \sum_{i \in A} \sum_{j \in A, j\neq i} a_{ij}}{n_A(n_a-1)} $$ where $a_{ij}$ is the similarity between gene $i$ and gene $j$, and $n_A$ is the number of genes in $A$.
+
+4. Performs:
+ - [Hierarchical clustering](https://github.com/bionetslab/grn-benchmark/tree/main/src/moda-wrapper#s-1)
+ - [Community detection](https://github.com/bionetslab/grn-benchmark/tree/main/src/moda-wrapper#s-2)
+ - [Spectral clustering](https://github.com/bionetslab/grn-benchmark/tree/main/src/moda-wrapper#s-3)
+ - [Network comparison (Recommended)](https://github.com/bionetslab/grn-benchmark/tree/main/src/moda-wrapper#s-4)
+
+5. Generates Differentially expressed and conserved gene list.
+### Rationale:
+A consistent and user-friendly way to get MODA up and running quickly without dependency issues and additionally adds new capabilities to MODA.
+
+
+
+---
+
 ## Add your tools here!
