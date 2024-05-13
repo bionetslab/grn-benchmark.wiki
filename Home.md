@@ -60,6 +60,6 @@ SCANet offers an integrated approach that combines individual techniques to impr
 
 ### Parameters:
 - Number of representative cells per cluster.
-- correlation cutoff, which Specifies the minimum threshold for co-expression strength that defines whether an edge should be included in the network. Edges with co-expression values below this threshold will be excluded from the network.
+- Correlation cutoff, which Specifies the minimum threshold for co-expression strength that defines whether an edge should be included in the network. Edges with co-expression values below this threshold will be excluded from the network.
 ---
 ## Add your tools here!
