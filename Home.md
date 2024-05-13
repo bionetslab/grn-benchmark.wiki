@@ -44,5 +44,22 @@ A consistent and user-friendly way to get MODA up and running quickly without de
 
 ### Methodology:
 ---
+## SCANet:
 
+### Methodology:
+
+1. Creates representative cells to reduce the computational complexity by grouping neighboring cells in the preprocessed scRNA-seq data, which is an expression matrix with rows representing individual cells and columns representing genes.
+2. Utilizes modified Weighted Gene Co-expression Network Analysis (WGCNA) to infer modules of strongly co-expressed genes.
+3. Allows users to explore and visualize the inferred gene modules, helping them identify specific modules of interest for further investigation.
+4. Infers gene regulatory networks (GRN) of the modules of interest using GRNBoost2 algorithm. RcisTarget is then used to ensure accuracy through cis-regulatory TF-binding motif enrichment analysis.
+5. Suggests existing drugs that could potentially influence these gene networks by comparing them with drug databases.
+
+### Rationale:
+
+SCANet offers an integrated approach that combines individual techniques to improve the understanding of gene networks and potential drug targets.
+
+### Parameters:
+- Number of representative cells per cluster.
+- correlation_cutoff, which Specifies the minimum threshold for co-expression strength that defines whether an edge should be included in the network. Edges with co-expression values below this threshold will be excluded from the network.
+---
 ## Add your tools here!
