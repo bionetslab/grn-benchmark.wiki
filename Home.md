@@ -39,7 +39,10 @@ None.
 A consistent and user-friendly way to get MODA up and running quickly without dependency issues and additionally adds new capabilities to MODA.
 
 
+---
+## MATLAB Tool for Modulated Gene/Gene Set Interaction (MAGIC) Analysis:
 
+### Methodology:
 ---
 
 ## Add your tools here!
