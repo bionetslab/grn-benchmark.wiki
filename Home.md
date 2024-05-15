@@ -62,4 +62,25 @@ SCANet offers an integrated approach that combines individual techniques to impr
 - Number of representative cells per cluster.
 - Correlation cutoff, which Specifies the minimum threshold for co-expression strength that defines whether an edge should be included in the network. Edges with co-expression values below this threshold will be excluded from the network.
 ---
+## Discordant:
+
+### Methodology:
+1. Computes the correlation coefficients for each feature pair in two conditions. Available correlation metrics are Spearman's, Pearson's, BWMC, and SparCC.
+2. Utilize the Expectation maximization(EM) algorithm to fit a mixture model (3 or 5 compnents) to the correlation coefficients for each condition.
+3. Estimate posterior probability (pp) of each feature pair belonging to each component for each condition.
+4. Compute differential correlation posterior probability by summing pp where a feature pair belong to two different components between conditions.
+5. Features pairs with differential correlation posterior probability above a threshold are considered as differentially co-expressed.
+6. Build a network where nodes are differentially co-expressed gene pairs and edges are changes in correlation across conditions.
+
+**Note** : EM with subsampling option available to reduce computational cost for large datasets.
+### Rationale:
+
+Discordant, powerful tool to identify differential co-expression, provides novel flexibility allowing the user to choose the correlation metric, number of components, and subsampling option.
+
+
+### Parameters:
+- `cor.method`: Method to compute the correlation coefficient .
+- `components`: Number of components for the mixture model.
+- `subsampling`: whether to subsample the correlation coefficients during fitting.
+---
 ## Add your tools here!
