@@ -51,10 +51,9 @@ A consistent and user-friendly way to get MODA up and running quickly without de
  where $E_{C}(i,:)$ and $E_{C}(j,:)$ are the expression levels of genes $i$ and $j$ in vector format
  2. To identify gene pairs that exhibit a significant difference in their interaction across the two conditions:  
   rely on conjugate Fisher-inverse Fisher transformation and two criteria(Modulation Test and Modulation Score)
-
- **3. Criterion 1:** Using Modulation Test
-    *   _Assumption: correlation is independent of the condition_  
-    *  To handle bias from sample sizes $G_{0}$ and $G_{1}$:  
+3. Criterion 1: Using Modulation Test 
+-  _Assumption: correlation is independent of the condition_  
+  - To handle bias from sample sizes $G_{0}$ and $G_{1}$:  
   Project the correlation coefficients to a normally distributed, sample-size-free domain through Fisher transformation:  
   $I_{C}^{F} = F(I_{C},\eta_{C})) = \frac{\sqrt{\eta_{C}-3}}{2}ln\frac{1+I_{C}}{1-I_{C}}$  
   where $\eta_{C}$ is the sample size under condition C.  
@@ -67,16 +66,14 @@ A consistent and user-friendly way to get MODA up and running quickly without de
      - where $erf()$ is the Gauss error function and $sgn()$ is the sign function
   * The statistical significance threshold is user-defined and applied directly on the computed raw p-values if `bonf` is set to 0.
   * If `bonf` is set to 1, the threshold is adjusted for multiple hypothesis testing using Bonferroni correction to account for the multiple gene interactions.
-  * If p-value is $\le $ the significance threshold, the null hypothesis that the condition has no effect on that gene pair is rejected and the interaction is considered significant. 
-
-
- **4. Criterion 2:** Using Modulation Score
+  * If p-value is $`\le`$ the significance threshold, the null hypothesis that the condition has no effect on that gene pair is rejected and the interaction is considered significant. 
+ 4. Criterion 2: Using Modulation Score
  - To return to assigned sample size $\eta_{C}$:  
   inverse Fisher transformation  
- $I_{C}^{adj} = \mathcal{F}^{-1}(I_{C}^{F} , \eta_{C}) = \frac{1}{\sqrt{\eta_{C}-3}}\frac{e^{2I^{F}_{C}}-1}{e^{2I^{F}_{C}}+1}$
+$`I_{C}^{adj}=\mathcal{F}^{-1}(I_{C}^{F},\eta_{C})=\frac{1}{\sqrt{\eta_{C}-3}}\frac{e^{2I^{F}_{C}}-1}{e^{2I^{F}_{C}}+1}`$
  where $\eta_{C}$ is the user-defined sample size. 
  - Following this transformation, the correlation coefficients sampled from the two populations can used to determine the modulation score: 
- $\Delta I^{adj} = \left| I^{adj}_{C=1} \right| - \left| I^{adj}_{C=0} \right|$
+$`\Delta I^{adj}=\left|I^{adj}_{C=1}\right|-\left|I^{adj}_{C=0}\right|`$
   - To determine the biological significance of the interaction, a user-defined threshold $\Delta I_{th}$ is used:  
  - Interactions specific to Condition 2:  
  $\Delta I^{adj}\gt \Delta I_{th}$  
