@@ -75,7 +75,7 @@ SCANet offers an integrated approach that combines individual techniques to impr
 **Note** : EM with subsampling option available to reduce computational cost for large datasets.
 ### Rationale:
 
-Discordant, powerful tool to identify differential co-expression, provides novel flexibility allowing the user to choose the correlation metric, number of components, and subsampling option.
+Discordant, a powerful tool to identify differential co-expression, provides novel flexibility allowing the user to choose the correlation metric, number of components, and subsampling option.
 
 
 ### Parameters:
