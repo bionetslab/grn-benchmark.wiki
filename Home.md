@@ -104,8 +104,13 @@ In matrix format: $`ES_{C}=G\cdot Z_{C}`$
 - filter out gene sets whose enrichment scores fall within $L_{0.05}$ boundary for more than %80 of samples, as they are considered non-informative
 5. The rest of the steps are the same as above, with $ES_{C}$ replacing $E_{C}$
 
-### Rationale:
+
+### Rationale:  
+
+
 Identifying gene pairs with differential interactions under two conditions, based on the assumption that a condition which is relevant to a biological system significantly impact a network of genes when it is present, but will have a minimal effect when it is absent. 
+
+
 ---
 ## SCANet:
 
