@@ -79,6 +79,33 @@ $`\Delta I^{adj}=\left|I^{adj}_{C=1}\right|-\left|I^{adj}_{C=0}\right|`$
  $\Delta I^{adj}\gt \Delta I_{th}$  
  - Interaction specific to Condition 1:  
 $\Delta I^{adj}\lt  - \Delta I_{th}$
+
+**Gene Set Application:**
+To apply gene set interaction analysis, instead of gene expression $E_{C}$, _gene set enrichment scores_ $ES_{C}$ are used. These scores are obtained as follows:
+1. Z-transformation of gene expression data:
+$`z_{kn} = \frac{(x_{kn}-\mu_{k}))}{\sigma_{k}}`$ where
+- $x_{kn}$ : gene expression data of k-th gene in n-th sample
+- $\mu_{k}$ : mean of gene expression in k-th gene
+- $\sigma_{k}$ : standard deviation of gene expression in k-th gene
+In matrix format: $`Z_{C} = \left\{ z_{kn} \right\}_{C}`$
+2. _Gene Set Content Matrix_ $G$:
+- create matrix with dimensions S by K, where S is the number of gene sets and K is the number of genes, respectively. 
+- if gene set $s\epsilon S$ contains gene $k\epsilon K$:
+$`G(s,k)=\frac{1}{n_{s}}`$ where $n_{s}$ is the number of genes in s
+- if gene set $s\epsilon S$ does not contain gene $k\epsilon K$:
+$`G(s,k)=0`$
+3. _Gene Set Enrichment Score_ representing degree of activation for gene set $s\epsilon S$ in a sample $n\epsilon N$ under a given condition $C\epsilon [0,1]$:
+- calculated by taking the inner average of all z-scores of the genes in a gene set for one sample:
+$`a_{sn}=\frac{1}{n_{s}}\sum_{k\epsilon s}z_{kn}`$ for n-th sample in s-th gene set
+In matrix format: $`ES_{C}=G\cdot Z_{C}`$
+4. Filtering non-informative gene sets using $L_{0.05}$ criterion:
+- _Assumption: standard normal distribution of gene set enrichment scores, by law of large numbers_
+- $L_{0.05}$ criterion: $\mp 1.96$ times the standard deviation of enrichment scores used as an informativeness measure for the gene sets
+- filter out gene sets whose enrichment scores fall within $L_{0.05}$ boundary for more than %80 of samples, as they are considered non-informative
+5. The rest of the steps are the same as above, with $ES_{C}$ replacing $E_{C}$
+
+### Rationale:
+Identifying gene pairs with differential interactions under two conditions, based on the assumption that a condition which is relevant to a biological system significantly impact a network of genes when it is present, but will have a minimal effect when it is absent. 
 ---
 ## SCANet:
 
