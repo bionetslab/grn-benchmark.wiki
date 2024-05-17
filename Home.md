@@ -151,7 +151,10 @@ Discordant, a powerful tool to identify differential co-expression, provides nov
 - `components`: Number of components for the mixture model.
 - `subsampling`: whether to subsample the correlation coefficients during fitting.
 ---
-## Methodology
+
+## DGCA-CLI-TOOL
+
+### Methodology
 
 This section describes the methodology implemented by the CLI tool to perform Differential Gene Correlation Analysis using the DGCA package. The process is structured into several steps, starting from the initial data input to the final output generation, as detailed in Algorithm 1. 
 
