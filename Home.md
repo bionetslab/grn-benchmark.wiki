@@ -154,11 +154,15 @@ Discordant, a powerful tool to identify differential co-expression, provides nov
 
 ## DGCA-CLI-TOOL
 
+### Rationale: 
+
+This tool is a command-line utility designed as a wrapper around the DGCA package, facilitating Differential Gene Correlation Analysis between two conditions. It aids in identifying significant changes in gene correlation across different biological conditions, supporting advanced biological insights into gene regulatory mechanisms
+
 ### Methodology
 
-This section describes the methodology implemented by the CLI tool to perform Differential Gene Correlation Analysis using the DGCA package. The process is structured into several steps, starting from the initial data input to the final output generation, as detailed in Algorithm 1. 
+This section describes the methodology implemented by the CLI tool to perform Differential Gene Correlation Analysis using the DGCA package. The process is structured into several steps, starting from the initial data input to the final output generation, as detailed in below. 
 
-### Algorithm 1: Workflow of the DGCA Command-Line Tool
+### Workflow of the DGCA Command-Line Tool
 
 #### Requirements:
 - Two gene expression files of distinct conditions
@@ -186,8 +190,13 @@ This section describes the methodology implemented by the CLI tool to perform Di
    - Output the final results into a `network.tsv` file which contains the network of differentially correlated genes as computed by the DGCA.
 
 6. **Return Output:**
-   - The process returns `network.tsv` containing the results of the differential gene correlation analysis.
+   - The process returns `network.tsv` containing the results of the differential gene correlation analysis. 
 
+### Parameters:
+
+- `--input_file_1`: Path to the TSV file containing gene expression data for the first condition.
+- `--input_file_2`: Path to the TSV file containing gene expression data for the second condition.
+- `--output_path`: Output path where the results will be saved. The results file will be named 'network.tsv'.
 
 -----
 ## Add your tools here!
