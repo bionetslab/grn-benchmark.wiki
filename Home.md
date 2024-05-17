@@ -199,4 +199,10 @@ This section describes the methodology implemented by the CLI tool to perform Di
 - `--output_path`: Output path where the results will be saved. The results file will be named 'network.tsv'.
 
 -----
+
+## CODC-CLI-TOOL
+
+### Rationale
+
+
 ## Add your tools here!
