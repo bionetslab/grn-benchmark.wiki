@@ -302,6 +302,6 @@ where $g_i$ and $g_j$ are genes being compared, and $DC_{Copula}(g_i, g_j)$ is t
 #### `--ks_stat_method`: Determines the method used for computing the Kolmogorov-Smirnov statistic, which quantifies the differential co-expression.
 
 #### `--batch_size`: Determines how many pair of genes will be executed in each batch in parallel execution.
---
+---
 
 ## Add your tools here!
