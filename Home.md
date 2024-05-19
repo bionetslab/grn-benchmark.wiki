@@ -344,6 +344,11 @@ For more information about my algorithm, you can take a look to my repo, **[chNe
    - **Edges** are considered differential if $|\theta_{ij}| \geq \lambda$
    - **Genes** are flagged as differentially expressed if $|\phi_i| \geq \lambda$
 
+
+### **Rationale:**
+Using the calculated thresholds $lambda_i$ and $lambda_{ij}$, genes and edges that exceed these values are classified as differentially expressed (Diff) or non-differentially expressed (Non-diff), respectively. This approach helps to isolate the most impactful genetic changes and interactions that differentiate the two conditions.
+
+
 ### **Parameters:**
 ```R
 result <- chNet(X = gene_data, group = sample_groups, subsampling = TRUE, R = 20, lambar = 2.825, parallel = TRUE, nCpus = 4)
@@ -373,11 +378,6 @@ result <- chNet(X = gene_data, group = sample_groups, subsampling = TRUE, R = 20
 - **Diff.net**: The estimated differential network across all genes.
   
 - **Diff.net.connected**: The estimated differential network considering only connected genes.
-
-
-### **Rationale:**
-Using the calculated thresholds $lambda_i$ and $lambda_{ij}$, genes and edges that exceed these values are classified as differentially expressed (Diff) or non-differentially expressed (Non-diff), respectively. This approach helps to isolate the most impactful genetic changes and interactions that differentiate the two conditions.
-
 
 -----
 
