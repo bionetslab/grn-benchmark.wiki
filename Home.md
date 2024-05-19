@@ -305,7 +305,7 @@ where $g_i$ and $g_j$ are genes being compared, and $DC_{Copula}(g_i, g_j)$ is t
 
 -----
 
-## chNet Algorithm: Differential Network Analysis
+## chNet_BioNet
 For more information about my algorithm, you can take a look to my repo, **[chNet_BioNet](https://github.com/bionetslab/grn-benchmark/tree/main/src/chNet_BioNet)**
 
 ### **Methodology:**
