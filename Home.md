@@ -346,7 +346,7 @@ For more information about my algorithm, you can take a look to my repo, **[chNe
 
 
 ### **Rationale:**
-Using the calculated thresholds $lambda_i$ and $lambda_{ij}$, genes and edges that exceed these values are classified as differentially expressed (Diff) or non-differentially expressed (Non-diff), respectively. This approach helps to isolate the most impactful genetic changes and interactions that differentiate the two conditions.
+Using the calculated thresholds $lambda_i$ and $lambda_{ij}$, genes and edges that exceed these values are classified as differentially expressed (Diff). Otherwise, non-differentially expressed (Non-diff). This approach helps to isolate the most impactful genetic changes and interactions that differentiate the two conditions.
 
 
 ### **Parameters:**
