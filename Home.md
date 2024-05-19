@@ -302,11 +302,11 @@ where $g_i$ and $g_j$ are genes being compared, and $DC_{Copula}(g_i, g_j)$ is t
 #### `--ks_stat_method`: Determines the method used for computing the Kolmogorov-Smirnov statistic, which quantifies the differential co-expression.
 
 #### `--batch_size`: Determines how many pair of genes will be executed in each batch in parallel execution.
----
 
 -----
 
 ## chNet Algorithm: Differential Network Analysis
+For more information about my algorithm, you can take a look to my repo, **[chNet_BioNet](https://github.com/bionetslab/grn-benchmark/tree/main/src/chNet_BioNet)**
 
 ### **Methodology:**
 #### **Inputs:**
@@ -379,6 +379,6 @@ result <- chNet(X = gene_data, group = sample_groups, subsampling = TRUE, R = 20
 Using the calculated thresholds $lambda_i$ and $lambda_{ij}$, genes and edges that exceed these values are classified as differentially expressed (Diff) or non-differentially expressed (Non-diff), respectively. This approach helps to isolate the most impactful genetic changes and interactions that differentiate the two conditions.
 
 
-
+-----
 
 ## Add your tools here!
