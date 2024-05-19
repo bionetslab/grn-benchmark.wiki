@@ -327,7 +327,7 @@ For more information about my algorithm, you can take a look to my repo, **[chNe
 
 
 2. **Optimization Problem:**
-   Minimize the following objective to find the best fitting \(\theta_{ij}\) and \(\phi_i\):
+   Minimize the following objective to find the best fitting $theta_{ij}$ and $phi_i$:
    $\min_{\theta, \phi} \frac{1}{2} \sum_{i=1}^{p} \sum_{j \neq i}^{p} (t_{ij} - \theta_{ij})^2 + \frac{1}{2} \sum_{i=1}^{p} (z_i - \phi_i)^2 + \lambda 
     \sum_{i=1}^{p} \sum_{j \neq i}^{p} |\theta_{ij}| + \lambda \sum_{i=1}^{p} |\phi_i|$
 
