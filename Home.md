@@ -426,9 +426,9 @@ Identification of differentially correlated genes by comparing the local or glob
 
 -----
 
-## DiNiro
+## DiNiro:
 
-# Methodology:
+### Methodology:
 DiNiro serves as an innovative tool developed for direct de novo enrichment and reconstruction of differential single-cell gene regulatory networks (scGRNs) from scRNA-seq data. It comes in a form of web-based interactive tool utilizes gene expression profiles to detect variations in co-expression
 patterns for different conditions, which makes it excellent at uncovering molecular regulatory processes.
 
@@ -448,10 +448,10 @@ This is done by:
 
 7) Output: differential modules are visualized with their GO terms in the shape of a table.
 
-# Rationale:
+### Rationale:
 DiNiro proved that it is a good tool to direct de novo enrichment and reconstruction of differential single-cell gene regulatory networks (scGRNs) from scRNA-seq data.It successfully demonstrated it is capability of working on large different datasets under different conditions and uncovering complex gene regulatory networks at single-cell resolution offering details insights about transcriptional regulation.
 
-# Parameters:
+### Parameters:
 - `Significance cutoff` : We use a permutation test to calculate the p-value for every gene-gene interaction found in the results. Here you can specify the cut-off value to reject the null hypothesis, Default = 0.05.
 - `Species selection` : We use transcription factors (TFs) when searching for gene regulation. In case you have not uploaded your own TFs of interest, species-specific transcription factor files are used (Here you can specify which file to use).
 - `Number of subsamples` : Number of subsamples to derive from each sample in order to generate multiple gene regulatory networks (for denoising purpose), Default = 4
