@@ -514,7 +514,7 @@ This threshold 𝜆 𝑖 λ i ​ is used to determine the significance of a gen
 chNet (X,group,subsampling,R,lambar,parallel,nCpus)
 ```
 
-###Arguments
+### Arguments
 X - Data matrix for which the rows represent the samples and the columns represent
 the genes.
 group Vector - which defines two groups of samples under comparison.
@@ -526,7 +526,7 @@ parallel - Logical value to indicate if the process should be run parallelly in 
 threads, default to FALSE.
 nCpus - Number of (maximum) cores to use for parallel execution, default to 4.
 
-##Details
+## Details
 This function is implemented to infer diffferential network that satisfy hierarchichal constraints.
 We first define the differential network as the difference of partial correlations from two different
 conditions, and develop a new test statistic to quantify the change of partial correlations. Then the
@@ -536,7 +536,7 @@ that the estimated differential networks exhibit the hierarchical structures. A 
 is derived to solve the optimization model. In addition, based on sub-sampling experiments, a
 weighted hierarchial differential network can also be inferred.
 
-##Value
+## Value
 diff.edge.weight
 the estimated weighted differential network.
 diff.edge the adjacency matrix of the estimated differential network.
@@ -545,7 +545,7 @@ Diff.net the estimated differential network over all genes.
 Diff.net.connected
 the estimated differential network over only the connected genes.
 
-[For more information, visit the Jia-Juan Tu documentation](https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf)
+Parameter information copied from -> [For more information, visit the Jia-Juan Tu documentation](https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf)
 
 ---
 Enter your Wiki from here
