@@ -462,3 +462,90 @@ DiNiro proved that it is a good tool to direct de novo enrichment and reconstruc
 - `Min module size` : The minimum number of genes in a module in order to include it in the results.
 - `Number of Representative Cells per Cluster`.
 - `Correlation Cutoff`: to Specify the minimum threshold for co-expression strength to include an edge in the network.
+
+---
+## ChNet-Tool:
+
+### Rationale
+This tool is a command-line utility designed as a wrapper around the ChNet package that can do differential network analysis by simultaneously analyzing differential gene interaction and differential gene expression. This helps to detect notable variations in gene correlation between various biological states, providing a deeper understanding of gene regulatory processes.
+
+### Methodology
+**Requirements**
+
+Input File 1: Gene expression dataset for condition 1.
+Input File 2: Gene expression dataset for condition 2.
+Output Path: Directory to save the results.
+Procedure:
+
+**Data Preparation**
+Load Datasets: Read the gene expression datasets from the specified input files into data frames.
+Verify Data Consistency: Ensure both datasets have the same genes in the same order by intersecting the gene lists.
+Combine Datasets: Combine the datasets from both conditions into a single matrix.
+Run Analysis: Perform the differential network analysis using the chNet package.
+
+**Compute Test Statistics**
+
+Test statistics for quantifying changes in gene interactions: This test is used to quantify changes in partial correlations between gene pairs across different conditions. The paper utilizes a hypothesis test to determine if there is a significant change in the partial correlations between genes.
+
+Test statistics for quantifying changes in gene expression levels: This test assesses the differential expression of individual genes between two conditions using the Student’s t-test. It determines if there is a significant difference in the expression levels of a gene under different conditions.
+
+**Optimization Problem**
+The optimization problem aims to minimize the following objective function to find the best fitting 𝜃 𝑖 𝑗 θ ij ​ and 𝜙 𝑖 ϕ i ​ :
+
+ $\min_{\theta, \phi} \frac{1}{2} \sum_{i=1}^{p} \sum_{j \neq i}^{p} (t_{ij} - \theta_{ij})^2 + \frac{1}{2} \sum_{i=1}^{p} (z_i - \phi_i)^2 + \lambda 
+    \sum_{i=1}^{p} \sum_{j \neq i}^{p} |\theta_{ij}| + \lambda \sum_{i=1}^{p} |\phi_i|$
+
+**Threshold Determination:**
+   - **For Genes (`lambda_i`):**
+      $\lambda_i = \max \{ |z_i|, \frac{|z_i| + \max_{j \neq i} |t_{ij}| }{2} \}$
+   - **For Interactions (`lambda_{ij}`):**
+      $\lambda_{ij} = \min \{ |t_{ij}|, \frac{|t_{ij}|}{2} + \frac{|z_i| - \sum_{r : |t_{ir}| > |t_{ij}|} ( |t_{ir}| - |t_{ij}| ) }{2} \}$
+
+This threshold 𝜆 𝑖 λ i ​ is used to determine the significance of a gene's differential expression. It is derived by considering both the absolute value of the gene's expression change ( 𝑧 𝑖 z i ​ ) and the maximum change in interactions involving that gene ( 𝑡 𝑖 𝑗 t ij ​ ).
+
+**Determine Significant Interactions and Gene Expressions:**
+   - **Edges** are considered differential if $|\theta_{ij}| \geq \lambda$
+   - **Genes** are flagged as differentially expressed if $|\phi_i| \geq \lambda$
+   
+   These criteria ensure that only statistically significant changes in gene interactions and expression levels are identified, based on the previously determined thresholds. This step finalizes the identification of key differential interactions and differentially expressed genes, providing insights into the underlying biological changes between conditions.
+   
+**Parameter Explanation**
+bash---
+chNet (X,group,subsampling,R,lambar,parallel,nCpus)
+---
+
+###Arguments
+X - Data matrix for which the rows represent the samples and the columns represent
+the genes.
+group Vector - which defines two groups of samples under comparison.
+subsampling Logical value to indicate if the process should be run to obtain a weight matrix,
+default to FALSE.
+R - The number of sub-sampled datasets; default is 20.
+lambar - The tuning (threshold) parameter controls the sparsity level.
+parallel - Logical value to indicate if the process should be run parallelly in multiple
+threads, default to FALSE.
+nCpus - Number of (maximum) cores to use for parallel execution, default to 4.
+
+##Details
+This function is implemented to infer diffferential network that satisfy hierarchichal constraints.
+We first define the differential network as the difference of partial correlations from two different
+conditions, and develop a new test statistic to quantify the change of partial correlations. Then the
+Student’s t-test statistic is used to quantify the changes in expression levels of individual genes.
+Finally, an optimization model is developed to combine the two different types of test statistics so
+that the estimated differential networks exhibit the hierarchical structures. A closed-formed solution
+is derived to solve the optimization model. In addition, based on sub-sampling experiments, a
+weighted hierarchial differential network can also be inferred.
+
+##Value
+diff.edge.weight
+the estimated weighted differential network.
+diff.edge the adjacency matrix of the estimated differential network.
+diff.gene the adjacency matrix of the estimated differentially expressed genes.
+Diff.net the estimated differential network over all genes.
+Diff.net.connected
+the estimated differential network over only the connected genes.
+
+Collected from \href{https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf}{Jia-Juan Tu}.
+
+---
+Enter your Wiki from here
