@@ -515,16 +515,16 @@ chNet (X,group,subsampling,R,lambar,parallel,nCpus)
 ```
 
 ### Arguments
-X - Data matrix for which the rows represent the samples and the columns represent
+- X -> Data matrix for which the rows represent the samples and the columns represent
 the genes.
-group Vector - which defines two groups of samples under comparison.
+- group Vector -> which defines two groups of samples under comparison.
 subsampling Logical value to indicate if the process should be run to obtain a weight matrix,
 default to FALSE.
-R - The number of sub-sampled datasets; default is 20.
-lambar - The tuning (threshold) parameter controls the sparsity level.
-parallel - Logical value to indicate if the process should be run parallelly in multiple
+- R -> The number of sub-sampled datasets; default is 20.
+- lambar -> The tuning (threshold) parameter controls the sparsity level.
+- parallel -> Logical value to indicate if the process should be run parallelly in multiple
 threads, default to FALSE.
-nCpus - Number of (maximum) cores to use for parallel execution, default to 4.
+- nCpus -> Number of (maximum) cores to use for parallel execution, default to 4.
 
 ## Details
 This function is implemented to infer diffferential network that satisfy hierarchichal constraints.
