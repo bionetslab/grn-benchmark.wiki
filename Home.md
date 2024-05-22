@@ -510,9 +510,9 @@ This threshold 𝜆 𝑖 λ i ​ is used to determine the significance of a gen
    These criteria ensure that only statistically significant changes in gene interactions and expression levels are identified, based on the previously determined thresholds. This step finalizes the identification of key differential interactions and differentially expressed genes, providing insights into the underlying biological changes between conditions.
    
 **Parameter Explanation**
-bash---
+```R
 chNet (X,group,subsampling,R,lambar,parallel,nCpus)
----
+```
 
 ###Arguments
 X - Data matrix for which the rows represent the samples and the columns represent
@@ -545,7 +545,7 @@ Diff.net the estimated differential network over all genes.
 Diff.net.connected
 the estimated differential network over only the connected genes.
 
-Collected from \href{https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf}{Jia-Juan Tu}.
+[For more information, visit the Jia-Juan Tu documentation](https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf)
 
 ---
 Enter your Wiki from here
