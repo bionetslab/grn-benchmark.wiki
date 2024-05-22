@@ -548,4 +548,33 @@ the estimated differential network over only the connected genes.
 Parameter information copied from -> [For more information, visit the Jia-Juan Tu documentation](https://github.com/Zhangxf-ccnu/chNet/blob/master/chNet_2.0.0.pdf)
 
 ---
+
+## pDNA: 
+It is a MATLAB script designed to analyze genetic data using differential networks. With this script, users input the directories containing their data files, and these files are processed to compute differential networks using the pDNA algorithm. This script provides functionality for loading, processing, creating structures, and estimating networks.
+
+### Methodology:
+
+Inputing a value for the parameter lambda, a critical parameter for differential network estimation, is also required by the script. Directors: The script prompts the user to specify two directories containing genetic data files. Using the readtable function, the script reads tab-separated values files (TSV) from the specified directories. Gene names are expected to appear in the first column of the data file, which is extracted and stored separately by the script.
+
+A structure OV is created to hold the following data:X: Data arrays from both directories. Gen: Extracted gene names.class: Class names derived from file path information. The remaining data (excluding gene names) is converted into arrays for further processing. Gene: Extracted gene names.Class: Extracted class names.Computation of Sigma and Sigma_svd matrixes is performed by the script using Sigma_compute.
+
+The pDNA function uses Sigma and Sigma_svd matrixes and the user-provided lambda value to estimate differential networks. These matrices are crucial to understanding the variance and structure of the data. Delta_hat and V_hat represent the estimated differential networks, which are stored in Delta_hat and V_hat.
+
+### Rationale:
+With pDNA, you can estimate differential networks in genetic data. Differential networks can provide valuable insights into how genes differ or interact across different conditions. Using pDNAtool.m, researchers can streamline the analysis workflow by automating data loading, processing, and computation.
+
+### Parameters
+Directories (str1, str2):
+Paths to the directories containing the genetic data files. These files should be in TSV format with gene names in the first column.
+Lambda (lambda):
+A regularization parameter critical for the differential network estimation process. It influences the sparsity and stability of the estimated networks. Users are prompted to input this value, allowing for flexibility based on the specific needs of their analysis.
+
+### Functions:
+readable: Reads data from the specified TSV files into MATLAB tables.
+extractBetween: Extracts class names from the file paths to label the data appropriately.
+table2array: Converts MATLAB tables to arrays for numerical processing.
+Sigma_compute: Computes the Sigma and Sigma_svd matrices required for the pDNA algorithm.
+pDNA:Performs the differential network estimation using the provided lambda value and computed matrices.
+
+---
 Enter your Wiki from here
